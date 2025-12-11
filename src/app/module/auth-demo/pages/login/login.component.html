@@ -1,0 +1,12 @@
+<div class="login-container">
+    <h2>Acceso Restringido</h2>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <input type="email" formControlName="correo" placeholder="Email">
+        <input type="password" formControlName="clave" placeholder="Contraseña">
+
+        <button type="submit" [disabled]="isLoading || loginForm.invalid">
+            {{ isLoading ? 'Entrando...' : 'Iniciar Sesión' }}
+        </button>
+    </form>
+</div>

@@ -1,0 +1,22 @@
+<div class="user-card">
+    <h3>
+        {{ nombre }}
+    </h3>
+    <p>
+        {{ apellido }}
+    </p>
+    <p>
+        {{ edad }} años
+    </p>
+    <button (click)="onCardClick()">
+        Ver perfil
+    </button>
+    <br>
+    <button (click)="onDelete()">
+        Eliminar
+    </button>
+    <br>
+    <button [routerLink]="['/users/edit', user.id]">
+        Editar
+    </button>
+</div>

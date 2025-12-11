@@ -1,1 +1,77 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global Design System - Enterprise Clean */
+:root {
+    /* Enterprise Palette */
+    --primary-color: #0056b3;
+    /* Corporate Blue */
+    --secondary-color: #6c757d;
+    /* Slate Gray */
+    --accent-color: #ffd700;
+    /* Subtle Gold for highlights */
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+
+    --text-color: #212529;
+    /* Dark Gray */
+    --text-muted: #6c757d;
+
+    --bg-color: #f4f6f9;
+    /* Light Gray/Blue background */
+    --surface-color: #ffffff;
+    /* White cards */
+
+    --glass-bg: #ffffff;
+    --glass-border: #dee2e6;
+    --glass-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    /* Subtle shadow for cards */
+    --backdrop-blur: 0px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg-color);
+    /* Clean solid background */
+    color: var(--text-color);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* Glass Mixin / Class */
+.glass-panel {
+    background: var(--glass-bg);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(var(--backdrop-blur));
+    -webkit-backdrop-filter: blur(var(--backdrop-blur));
+    border-radius: 16px;
+    border: 1px solid var(--glass-border);
+    color: var(--text-color);
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 700;
+    margin-bottom: 1rem;
+    letter-spacing: 1px;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+    transition: color 0.3s;
+
+    &:hover {
+        color: var(--accent-color);
+        text-shadow: 0 0 8px var(--accent-color);
+    }
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}

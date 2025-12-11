@@ -1,0 +1,112 @@
+@import '../../../styles.scss';
+
+.dashboard-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.welcome-banner {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 3rem;
+    border-radius: 12px;
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+
+    h2 {
+        margin: 0 0 1rem;
+        font-size: 2.5rem;
+    }
+
+    p {
+        margin: 0;
+        font-size: 1.2rem;
+        opacity: 0.9;
+    }
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.project-card {
+    @extend .glass-panel; // Reuse our glass panel style or define new card
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-icon {
+        height: 120px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+
+        &.blue {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            color: var(--primary-color);
+        }
+
+        &.gray {
+            background: #f8f9fa;
+            color: #adb5bd;
+        }
+    }
+
+    .card-content {
+        padding: 1.5rem;
+
+        h3 {
+            margin: 0 0 0.5rem;
+            color: var(--text-color);
+            font-size: 1.25rem;
+        }
+
+        p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+            height: 40px; // Fixed height for alignment
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+
+            &.active {
+                background: rgba(40, 167, 69, 0.1);
+                color: var(--success-color, #28a745);
+            }
+
+            &.pending {
+                background: rgba(108, 117, 125, 0.1);
+                color: #6c757d;
+            }
+        }
+    }
+
+    &.placeholder {
+        opacity: 0.7;
+        cursor: default;
+
+        &:hover {
+            transform: none;
+            box-shadow: none;
+        }
+    }
+}

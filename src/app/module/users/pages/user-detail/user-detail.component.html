@@ -1,0 +1,18 @@
+<div class="detail-container" *ngIf="currentUser">
+    <div style="margin-bottom: 2rem;">
+        <img [src]="currentUser.imagen" alt="Avatar"
+            style="width: 150px; height: 150px; border-radius: 50%; border: 4px solid var(--primary-color);">
+    </div>
+    <h1>{{ currentUser.nombre }} {{ currentUser.apellido }}</h1>
+    <hr>
+    <p><strong>Email:</strong> {{ currentUser.email }}</p>
+    <p><strong>Edad:</strong> <span class="badge">{{ currentUser.edad }} años</span></p>
+
+    <br>
+    <a routerLink="/users">⬅ Volver a la lista</a>
+</div>
+
+<div *ngIf="!currentUser">
+    <h2>Cargando usuario o no encontrado...</h2>
+    <a routerLink="/users">Volver</a>
+</div>

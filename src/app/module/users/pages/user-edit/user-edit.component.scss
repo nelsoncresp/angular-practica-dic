@@ -1,0 +1,84 @@
+@import '../../../../../styles.scss';
+
+.edit-container {
+    @extend .glass-panel;
+    max-width: 500px;
+    margin: 4rem auto;
+    padding: 3rem;
+
+    h2 {
+        text-align: center;
+        margin-bottom: 2.5rem;
+        color: var(--primary-color);
+        text-shadow: 0 0 10px rgba(255, 45, 57, 0.5); // Red glow
+    }
+
+    .form-group {
+        margin-bottom: 2rem;
+        position: relative;
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 0;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--glass-border);
+            color: white;
+            font-size: 1.1rem;
+            transition: border-color 0.3s;
+
+            &:focus {
+                outline: none;
+                border-bottom: 1px solid var(--primary-color);
+            }
+        }
+    }
+
+    .btn-submit {
+        width: 100%;
+        padding: 1rem;
+        background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        box-shadow: 0 4px 15px rgba(255, 143, 37, 0.4); // Orange shadow
+        transition: all 0.3s;
+
+        &:disabled {
+            background: #555;
+            box-shadow: none;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        &:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 143, 37, 0.6); // Orange shadow
+        }
+    }
+
+    .btn-back {
+        display: block;
+        text-align: center;
+        margin-top: 2rem;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+
+        &:hover {
+            color: white;
+        }
+    }
+}

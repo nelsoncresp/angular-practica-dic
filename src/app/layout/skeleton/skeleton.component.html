@@ -1,0 +1,53 @@
+<div class="layout-wrapper">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>Portafolio</h2>
+            <span>Angular 14</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                <span class="icon">🏠</span>
+                Dashboard
+            </a>
+
+            <div class="nav-section">PROYECTOS</div>
+
+            <a routerLink="/users" routerLinkActive="active">
+                <span class="icon">👥</span>
+                Usuarios
+            </a>
+
+            <a routerLink="/auth-demo" routerLinkActive="active">
+                <span class="icon">🔒</span>
+                Login con Auth
+            </a>
+
+            <!-- Future projects can be added here -->
+            <a class="disabled-link" title="Próximamente">
+                <span class="icon">🚀</span>
+                Más Proyectos...
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>© 2025 Nelson U.</p>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <div class="topbar">
+            <h1>Bienvenido</h1>
+            <div class="user-profile">
+                <span>Dev</span>
+                <img src="https://ui-avatars.com/api/?name=Nelson+U&background=0D8ABC&color=fff" alt="Profile">
+            </div>
+        </div>
+
+        <div class="content-body">
+            <router-outlet></router-outlet>
+        </div>
+    </main>
+</div>
